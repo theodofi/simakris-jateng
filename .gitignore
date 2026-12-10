@@ -1,0 +1,11 @@
+# Local Netlify folder
+.netlify
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*-debug.log
+PANDUAN_ADMIN.md
+firestore.rules
+firestore.json

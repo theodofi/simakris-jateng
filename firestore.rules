@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.email_verified == true
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.enabled == true;
+    }
+
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    match /publicLinks/{linkId} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && linkId.matches('^(region\\.(kab|kota)-[a-z-]+\\.(obkk\\.(objekBudaya|sanggarBudaya)|rumahIbadah\\.(gereja|ramahAnak|disabilitas)|pendidikan\\.(guruPak|mappingSekolah)|bimwin\\.(bimwin|bimkel))|kinerja\\.(tw[1-4]|final)\\.(skp|rasio|bimkel))$')
+        && request.resource.data.keys().hasAll(['url', 'updatedAt', 'updatedBy'])
+        && request.resource.data.keys().hasOnly(['url', 'updatedAt', 'updatedBy'])
+        && request.resource.data.url is string
+        && request.resource.data.url.size() <= 2048
+        && (request.resource.data.url == '' || request.resource.data.url.matches('^https://[^\\s/?#]+[^\\s]*$'))
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.updatedBy == request.auth.uid;
+      allow delete: if false;
+    }
+  }
+}
