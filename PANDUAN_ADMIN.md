@@ -66,7 +66,7 @@ Koleksi `publicLinks` sengaja bisa dibaca pengunjung karena berisi tujuan link p
 ## 5. Daftarkan admin pertama
 
 1. Buka situs, klik **Login Admin**, lalu **Login dengan Google**.
-2. Login pertama belum memberikan akses mengubah link. Panel menampilkan UID akun yang masuk. UID juga tersedia pada **Authentication > Users**.
+2. Login pertama belum memberikan akses mengubah link. Cari UID akun pada **Authentication > Users**.
 3. Sebagai pemilik proyek, buka **Firestore Database > Data** melalui Firebase Console.
 4. Buat koleksi `admins` dengan document ID **UID akun tersebut**, bukan alamat email.
 5. Tambahkan field `enabled` bertipe **boolean** dengan nilai `true`.
@@ -109,7 +109,7 @@ Pengujian unit/build lokal tidak menggantikan pengujian OAuth sungguhan dan atur
 
 ## Pemecahan masalah
 
-- **Firebase belum dikonfigurasi**: isi semua variabel, lalu restart atau build/deploy ulang.
+- **Panel login tidak muncul**: pastikan Firebase sudah dikonfigurasi; isi semua variabel, lalu restart atau build/deploy ulang.
 - **auth/unauthorized-domain**: tambahkan hostname yang sedang digunakan ke Authorized domains.
 - **auth/popup-blocked**: izinkan popup lalu klik login lagi.
 - **auth/popup-closed-by-user**: popup ditutup sebelum login selesai; coba lagi.
@@ -118,6 +118,8 @@ Pengujian unit/build lokal tidak menggantikan pengujian OAuth sungguhan dan atur
 - **Akun belum diberi hak admin**: cocokkan document ID `admins/{UID}`, tipe boolean `enabled`, dan akun Google yang dipakai.
 - **Gagal memuat / koneksi server belum terkonfirmasi**: periksa internet, database default, konfigurasi proyek, dan aturan Firestore. Situs menampilkan peringatan dan data terakhir/bawaan; penyimpanan dinonaktifkan sampai data server siap.
 - **Gagal memperbarui rekap spreadsheet**: periksa akses publik, nama tab `Sheet1`, nama kolom dan wilayah, serta URL HTTPS pada rekap. Periksa pemicu Apps Script jika perubahan folder belum masuk ke rekap.
+
+Pesan di situs bersifat umum dan tidak menampilkan kode kesalahan. Gunakan pemeriksaan di atas untuk mencari penyebabnya.
 
 Referensi resmi:
 - <https://firebase.google.com/docs/auth/web/google-signin>

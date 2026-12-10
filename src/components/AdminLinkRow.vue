@@ -31,8 +31,8 @@ async function save() {
     await saveLink(props.entry.id, url)
     draft.value = url
     success.value = url ? 'Link berhasil disimpan ke server.' : 'Link dikosongkan. Tombol publik dinonaktifkan.'
-  } catch (cause) {
-    error.value = `Gagal menyimpan: ${cause.message}`
+  } catch {
+    error.value = 'Gagal menyimpan link. Periksa link atau koneksi, lalu coba lagi.'
   } finally {
     saving.value = false
   }

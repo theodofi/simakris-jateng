@@ -51,9 +51,9 @@ export function startAdminServices() {
       adminState.spreadsheetLinks = links
       adminState.spreadsheetReady = true
       adminState.spreadsheetError = ''
-    } catch (error) {
+    } catch {
       if (disposed) return
-      adminState.spreadsheetError = `Gagal memperbarui rekap spreadsheet: ${error.message}. ${adminState.spreadsheetReady ? 'Link terakhir yang berhasil dimuat masih ditampilkan.' : 'Tujuh kategori rekap dinonaktifkan sampai data berhasil dimuat.'}`
+      adminState.spreadsheetError = `Gagal memperbarui data. ${adminState.spreadsheetReady ? 'Link terakhir yang berhasil dimuat masih ditampilkan.' : 'Sebagian link belum tersedia.'} Silakan coba lagi nanti.`
     } finally {
       clearTimeout(timeout)
       if (!disposed) timer = setTimeout(refreshSpreadsheet, 5 * 60 * 1000)
@@ -88,13 +88,13 @@ export function startAdminServices() {
         adminState.linksError = snapshot.metadata.fromCache
           ? 'Koneksi server belum terkonfirmasi. Data mungkin belum terbaru; penyimpanan dinonaktifkan.'
           : ''
-      } catch (error) {
+      } catch {
         adminState.linksReady = false
-        adminState.linksError = `Data link tidak valid: ${error.message}`
+        adminState.linksError = 'Gagal memuat link. Silakan coba lagi nanti.'
       }
-    }, error => {
+    }, () => {
       adminState.linksReady = false
-      adminState.linksError = `Gagal memuat link dari server (${error.code}). Data terakhir atau bawaan sedang ditampilkan.`
+      adminState.linksError = 'Gagal memuat link. Data terakhir atau bawaan sedang ditampilkan.'
     })
     stopAuth = onAuthStateChanged(auth, user => {
       stopAccess?.()
@@ -110,22 +110,22 @@ export function startAdminServices() {
             && user.providerData.some(provider => provider.providerId === 'google.com')
           adminState.accessReady = true
           adminState.accessError = ''
-        }, error => {
+        }, () => {
           adminState.isAdmin = false
           adminState.accessReady = true
-          adminState.accessError = `Gagal memeriksa hak admin (${error.code}).`
+          adminState.accessError = 'Gagal memeriksa akses admin. Silakan coba lagi.'
         })
       }
-    }, error => {
+    }, () => {
       adminState.ready = true
       adminState.isAdmin = false
-      adminState.accessError = `Gagal memulihkan sesi (${error.code}).`
+      adminState.accessError = 'Gagal memulihkan sesi. Silakan coba lagi.'
     })
   }
   if (adminState.configured) {
-    initialize().catch(error => {
-      adminState.accessError = `Firebase gagal diinisialisasi: ${error.message}`
-      adminState.linksError = `${adminState.accessError}. Data terakhir atau bawaan sedang ditampilkan.`
+    initialize().catch(() => {
+      adminState.accessError = 'Layanan admin belum tersedia. Silakan coba lagi nanti.'
+      adminState.linksError = 'Gagal memuat link. Data terakhir atau bawaan sedang ditampilkan.'
       adminState.ready = true
     })
   }

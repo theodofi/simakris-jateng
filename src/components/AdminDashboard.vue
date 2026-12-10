@@ -23,8 +23,8 @@ async function authenticate(logout = false) {
   try {
     if (logout) await logoutAdmin()
     else await loginAdmin()
-  } catch (cause) {
-    error.value = `${logout ? 'Gagal keluar' : 'Login Google gagal'}: ${cause.message}`
+  } catch {
+    error.value = `${logout ? 'Gagal keluar' : 'Gagal masuk'}. Silakan coba lagi.`
   } finally {
     busy.value = false
   }
@@ -42,12 +42,7 @@ async function authenticate(logout = false) {
       <button class="px-4 py-2 bg-white border border-slate-300 rounded-xl text-sm font-bold" @click="$emit('close')">Kembali ke beranda</button>
     </div>
 
-    <div v-if="!adminState.configured" class="p-6 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950" role="status">
-      <h3 class="font-bold text-lg">Hubungkan Firebase terlebih dahulu</h3>
-      <p class="mt-2 text-sm">Login Google dan penyimpanan belum aktif. Ikuti PANDUAN_ADMIN.md untuk mengisi konfigurasi Firebase, mengaktifkan Google OAuth, dan mendaftarkan admin. Setelah itu jalankan ulang aplikasi.</p>
-    </div>
-
-    <div v-else class="rounded-2xl border border-slate-200 bg-white p-6 space-y-4">
+    <div v-if="adminState.configured" class="rounded-2xl border border-slate-200 bg-white p-6 space-y-4">
       <p v-if="!adminState.ready" role="status">Memeriksa sesi login...</p>
       <template v-else-if="!adminState.user">
         <h3 class="text-xl font-bold">Login Admin</h3>
@@ -66,8 +61,7 @@ async function authenticate(logout = false) {
         </div>
         <p v-if="!adminState.accessReady" role="status" class="text-sm">Memeriksa hak akses...</p>
         <div v-else-if="!adminState.isAdmin && !adminState.accessError" class="text-sm bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-2" role="alert">
-          <p>Akun ini belum diberi hak admin. Minta pengelola Firebase mendaftarkan UID berikut pada koleksi admins dengan enabled: true.</p>
-          <p class="font-mono break-all select-all">{{ adminState.user.uid }}</p>
+          <p>Akun ini belum memiliki akses admin. Hubungi pengelola.</p>
         </div>
         <p v-else-if="adminState.isAdmin" class="text-sm text-emerald-700 font-bold">Akses admin aktif</p>
       </template>
