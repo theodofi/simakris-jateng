@@ -90,7 +90,7 @@ async function authenticate(logout = false) {
             <option v-for="item in KINERJA_PERIODS" :key="item.key" :value="item.key">{{ item.title }}</option>
           </select>
         </div>
-        <p class="text-sm text-slate-500">Tujuh kategori wilayah diperbarui otomatis dari <a href="https://docs.google.com/spreadsheets/d/1i12ILwjDjmZuX2NfX8AVXj6y9RPhaiodT3prrU2UfBg" target="_blank" rel="noopener" class="underline">spreadsheet rekap</a>. Link lainnya disimpan satu per satu. Link bawaan bertanda sample adalah contoh dan perlu diganti.</p>
+        <p class="text-sm text-slate-500">Link wilayah diperbarui otomatis dari <a href="https://docs.google.com/spreadsheets/d/1i12ILwjDjmZuX2NfX8AVXj6y9RPhaiodT3prrU2UfBg" target="_blank" rel="noopener" class="underline">spreadsheet rekap</a>. Link capaian kinerja disimpan satu per satu.</p>
       </div>
       <p v-if="adminState.spreadsheetError" role="alert" class="bg-amber-50 text-amber-950 border border-amber-200 rounded-xl p-4 text-sm">{{ adminState.spreadsheetError }}</p>
       <p v-else-if="!adminState.spreadsheetReady" role="status" class="text-sm">Memuat rekap spreadsheet...</p>

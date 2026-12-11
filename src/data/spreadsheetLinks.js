@@ -10,7 +10,9 @@ const columns = [
   ['Objek Budaya', 'obkk.objekBudaya'],
   ['Sanggar Budaya', 'obkk.sanggarBudaya'],
   ['Guru PAK', 'pendidikan.guruPak'],
-  ['Mapping Guru PAK - Sekolah', 'pendidikan.mappingSekolah']
+  ['Mapping Guru PAK - Sekolah', 'pendidikan.mappingSekolah'],
+  ['Bimwin', 'bimwin.bimwin'],
+  ['Bimkel', 'bimwin.bimkel']
 ]
 
 const paths = new Set(columns.map(([, path]) => path))

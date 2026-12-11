@@ -1,14 +1,16 @@
 # Dasbor Admin dan Google OAuth
 
-Dasbor mengelola link Bimwin/Bimkel serta link capaian kinerja melalui Cloud Firestore. Tujuh kategori wilayah lainnya dibaca otomatis dari spreadsheet rekap. Login memakai Firebase Authentication dengan Google OAuth.
+Dasbor mengelola link capaian kinerja melalui Cloud Firestore. Link wilayah, termasuk Bimwin dan Bimkel, dibaca otomatis dari spreadsheet rekap. Login memakai Firebase Authentication dengan Google OAuth.
 
 ## Sinkronisasi spreadsheet rekap
 
-Situs membaca [spreadsheet rekap](https://docs.google.com/spreadsheets/d/1i12ILwjDjmZuX2NfX8AVXj6y9RPhaiodT3prrU2UfBg), tab `Sheet1`, saat halaman dibuka dan setiap lima menit selama halaman terbuka. Nama kolom dan seluruh 35 nama kabupaten/kota harus tetap tersedia dan tidak duplikat. Kolom Gereja-Rohaniwan, Gereja Ramah Anak, Gereja Ramah Disabilitas, Objek Budaya, Sanggar Budaya, Guru PAK, dan Mapping Guru PAK - Sekolah menjadi sumber utama untuk menu terkait. Sel kosong menonaktifkan menu; link lama yang disimpan di Firestore untuk tujuh kategori ini tidak dihapus, tetapi tidak digunakan selama integrasi aktif.
+Situs membaca [spreadsheet rekap](https://docs.google.com/spreadsheets/d/1i12ILwjDjmZuX2NfX8AVXj6y9RPhaiodT3prrU2UfBg), tab `Sheet1`, saat halaman dibuka dan setiap lima menit selama halaman terbuka. Nama kolom dan seluruh 35 nama kabupaten/kota harus tetap tersedia dan tidak duplikat. Kolom Gereja-Rohaniwan, Gereja Ramah Anak, Gereja Ramah Disabilitas, Objek Budaya, Sanggar Budaya, Guru PAK, Mapping Guru PAK - Sekolah, Bimwin, dan Bimkel menjadi sumber utama untuk menu wilayah terkait. Sel kosong menonaktifkan menu; link wilayah lama yang disimpan di Firestore tidak dihapus, tetapi tidak digunakan selama integrasi aktif. Link Bimkel pada capaian kinerja tetap dikelola terpisah melalui dasbor.
 
-Spreadsheet rekap harus tetap dapat dibaca publik tanpa login; jangan simpan informasi rahasia di dalamnya. Izin membaca rekap tidak otomatis memberikan akses ke dokumen tujuan: atur izin setiap dokumen tujuan secara terpisah. Jika rekap tidak dapat dibaca atau formatnya tidak valid, situs menampilkan peringatan dan mempertahankan hasil terakhir selama halaman masih terbuka. Jika belum pernah berhasil dimuat pada halaman tersebut, tujuh kategori dinonaktifkan.
+Spreadsheet rekap harus tetap dapat dibaca publik tanpa login; jangan simpan informasi rahasia di dalamnya. Izin membaca rekap tidak otomatis memberikan akses ke dokumen tujuan: atur izin setiap dokumen tujuan secara terpisah. Jika rekap tidak dapat dibaca atau formatnya tidak valid, situs menampilkan peringatan dan mempertahankan hasil terakhir selama halaman masih terbuka. Jika belum pernah berhasil dimuat pada halaman tersebut, link wilayah dinonaktifkan.
 
 Apps Script `isiRekapLinkSimakris` yang sudah ada hanya memperbarui rekap saat dijalankan. Untuk memperbarui rekap dari folder secara otomatis, buat **time-driven trigger** untuk fungsi tersebut di menu **Triggers/Pemicu** Apps Script dan berikan izin yang diperlukan. Jadwal trigger menentukan kapan perubahan folder masuk ke rekap; situs kemudian mengambil perubahan pada pembaruan berikutnya. Script tersebut tidak menghapus URL lama saat file di folder hilang; kosongkan sel secara manual bila menu harus dinonaktifkan.
+
+Apps Script sebelumnya hanya mengisi kolom C sampai I. Kolom Bimwin dan Bimkel perlu diisi sendiri atau ditambahkan ke konfigurasi folder Apps Script agar ikut diperbarui dari folder.
 
 ## 1. Buat proyek Firebase
 
@@ -77,12 +79,10 @@ Jangan menyediakan fitur yang memungkinkan pengguna mendaftarkan dirinya sendiri
 
 ## 6. Mengelola link
 
-1. Masuk sebagai admin, pilih **Link Wilayah**, lalu pilih kabupaten/kota.
-2. Tujuh kategori dari rekap hanya dapat diubah pada spreadsheet. Untuk Bimwin/Bimkel, isi URL lengkap `https://...` pada menu yang diinginkan.
-3. Klik **Simpan link** di baris tersebut dan tunggu konfirmasi dari server.
-4. Ulangi untuk menu lainnya. Link boleh dikosongkan dan disimpan untuk menonaktifkan tombol publik.
-5. Untuk capaian kinerja, pilih tab **Capaian Kinerja**, pilih periode, lalu simpan setiap menu.
-6. Klik **Kembali ke beranda** untuk melihat hasilnya. **Keluar** mengakhiri sesi login.
+1. Link wilayah hanya dapat diubah pada spreadsheet rekap; kosongkan sel untuk menonaktifkan menu.
+2. Untuk capaian kinerja, masuk sebagai admin, pilih **Capaian Kinerja** dan periode yang diinginkan.
+3. Isi URL lengkap `https://...`, klik **Simpan link**, dan tunggu konfirmasi dari server. Link boleh dikosongkan dan disimpan untuk menonaktifkan tombol publik.
+4. Ulangi untuk menu lainnya. Klik **Kembali ke beranda** untuk melihat hasilnya. **Keluar** mengakhiri sesi login.
 
 Perubahan yang belum disimpan tetap berada di form saat berpindah wilayah/periode selama dasbor terbuka, tetapi hilang jika dasbor ditutup atau halaman dimuat ulang. Jika beberapa admin mengedit menu yang sama, penyimpanan terakhir berlaku.
 
